@@ -1,46 +1,270 @@
-<form id="bookingForm" onsubmit="return validateForm()">
-  <div>
-    <label for="fullName">पूरा नाम *</label>
-    <input type="text" id="fullName" name="fullName" required placeholder="पूरा नाम दर्ज करें">
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Booking</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      background: #ffffff;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #1a1a1a;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #333;
+    }
+    input[type="text"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #25D366;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #25D366;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn:disabled {
+      background-color: #a5d6a7;
+      cursor: not-allowed;
+    }
+    .plan-card {
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .plan-card:hover {
+      border-color: #25D366;
+    }
+    .plan-card.selected {
+      border-color: #25D366;
+      background-color: #f0fdf4;
+    }
+    .plan-info h4 {
+      margin: 0 0 4px 0;
+      font-size: 16px;
+      color: #111;
+    }
+    .plan-info p {
+      margin: 0;
+      font-size: 13px;
+      color: #666;
+    }
+    .plan-price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #15803d;
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+    .hidden {
+      display: none;
+    }
+    .advance-note {
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- STEP 1: Customer Details Form -->
+  <div id="step1">
+    <h2>अपनी जानकारी भरें (Step 1/2)</h2>
+    <form id="detailsForm">
+      <div class="form-group">
+        <label for="fullName">पूरा नाम *</label>
+        <input type="text" id="fullName" required placeholder="अपना पूरा नाम लिखें">
+      </div>
+      <div class="form-group">
+        <label for="mobileNumber">मोबाइल नंबर *</label>
+        <input type="tel" id="mobileNumber" required pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+      </div>
+      <div class="form-group">
+        <label for="location">लोकेशन / पूरा पता *</label>
+        <input type="text" id="location" required placeholder="अपना पता या शहर लिखें">
+      </div>
+      <button type="submit" id="nextBtn" class="btn" disabled>आगे बढ़ें (सर्विस देखें)</button>
+    </form>
   </div>
 
-  <div>
-    <label for="mobileNumber">मोबाइल नंबर *</label>
-    <input type="tel" id="mobileNumber" name="mobileNumber" required pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
-  </div>
+  <!-- STEP 2: Service Plans & Payment Selection -->
+  <div id="step2" class="hidden">
+    <h2>सर्विस प्लान चुनें (Step 2/2)</h2>
+    
+    <div id="plansContainer">
+      <div class="plan-card" data-service="Basic Service Plan" data-price="₹200">
+        <div class="plan-info">
+          <h4>बेसिक सर्विस (Basic Plan)</h4>
+          <p>सामान्य जांच और बेसिक वर्क</p>
+        </div>
+        <div class="plan-price">₹200</div>
+      </div>
 
-  <div>
-    <label for="location">लोकेशन *</label>
-    <input type="text" id="location" name="location" required placeholder="पता या लोकेशन दर्ज करें">
-  </div>
+      <div class="plan-card" data-service="Standard Service Plan" data-price="₹300">
+        <div class="plan-info">
+          <h4>स्टैंडर्ड सर्विस (Standard Plan)</h4>
+          <p>पूर्ण सर्विसिंग और सफाई</p>
+        </div>
+        <div class="plan-price">₹300</div>
+      </div>
 
-  <button type="submit" id="submitBtn" disabled>अभी बुक करें</button>
-</form>
+      <div class="plan-card" data-service="Premium Repair Plan" data-price="₹500">
+        <div class="plan-info">
+          <h4>प्रीमियम रिपेयर (Premium Plan)</h4>
+          <p>बड़ी खराबी ठीक करना + वारंटी</p>
+        </div>
+        <div class="plan-price">₹500</div>
+      </div>
+
+      <div class="plan-card" data-service="Full Installation Plan" data-price="₹800">
+        <div class="plan-info">
+          <h4>फुल इंस्टॉलेशन (Installation)</h4>
+          <p>नया सेटअप और फिटिंग</p>
+        </div>
+        <div class="plan-price">₹800</div>
+      </div>
+
+      <div class="plan-card" data-service="AMC Annual Package" data-price="₹1200">
+        <div class="plan-info">
+          <h4>वार्षिक पैकेज (Annual AMC)</h4>
+          <p>पूरे साल की अनलिमिटेड सर्विस</p>
+        </div>
+        <div class="plan-price">₹1200</div>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top: 16px;">
+      <label for="paymentMethod">पेमेंट का तरीका चुनें *</label>
+      <select id="paymentMethod">
+        <option value="UPI (Google Pay / PhonePe / Paytm)">UPI (Google Pay / PhonePe / Paytm)</option>
+        <option value="Cash on Service">काम पूरा होने पर कैश (Cash)</option>
+      </select>
+    </div>
+
+    <div class="advance-note">
+      <strong>नोट:</strong> बुकिंग कन्फर्म करने के लिए <strong>₹100 एडवांस पेमेंट</strong> करना अनिवार्य है। बाकी रकम काम के बाद देनी होगी।
+    </div>
+
+    <button type="button" id="bookWhatsAppBtn" class="btn" disabled>WhatsApp पर बुक करें</button>
+  </div>
+</div>
 
 <script>
-  const form = document.getElementById('bookingForm');
-  const submitBtn = document.getElementById('submitBtn');
-  const inputs = form.querySelectorAll('input[required]');
+  // REPLACE WITH YOUR WHATSAPP NUMBER (with country code, no '+' sign, e.g., 919876543210)
+  const BUSINESS_WHATSAPP_NUMBER = "919999999999";
 
-  function checkInputs() {
-    let allFilled = true;
+  // Step 1 Logic
+  const detailsForm = document.getElementById('detailsForm');
+  const nextBtn = document.getElementById('nextBtn');
+  const inputs = detailsForm.querySelectorAll('input[required]');
+
+  function validateStep1() {
+    let valid = true;
     inputs.forEach(input => {
       if (!input.value.trim() || !input.checkValidity()) {
-        allFilled = false;
+        valid = false;
       }
     });
-    submitBtn.disabled = !allFilled;
+    nextBtn.disabled = !valid;
   }
 
-  inputs.forEach(input => {
-    input.addEventListener('input', checkInputs);
+  inputs.forEach(input => input.addEventListener('input', validateStep1));
+
+  detailsForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('step2').classList.remove('hidden');
   });
 
-  function validateForm() {
-    checkInputs();
-    if (submitBtn.disabled) {
-      return false;
-    }
-    return true;
-  }
+  // Step 2 Logic
+  const planCards = document.querySelectorAll('.plan-card');
+  const bookWhatsAppBtn = document.getElementById('bookWhatsAppBtn');
+  let selectedService = "";
+  let selectedPrice = "";
+
+  planCards.forEach(card => {
+    card.addEventListener('click', function() {
+      planCards.forEach(c => c.classList.remove('selected'));
+      this.classList.add('selected');
+      selectedService = this.getAttribute('data-service');
+      selectedPrice = this.getAttribute('data-price');
+      bookWhatsAppBtn.disabled = false;
+    });
+  });
+
+  bookWhatsAppBtn.addEventListener('click', function() {
+    const name = document.getElementById('fullName').value.trim();
+    const mobile = document.getElementById('mobileNumber').value.trim();
+    const location = document.getElementById('location').value.trim();
+    const payment = document.getElementById('paymentMethod').value;
+
+    const message = 
+`*नई बुकिंग रिक्वेस्ट*
+------------------------
+*नाम:* ${name}
+*मोबाइल:* ${mobile}
+*लोकेशन:* ${location}
+*चुनी गई सर्विस:* ${selectedService} (${selectedPrice})
+*पेमेंट मोड:* ${payment}
+------------------------
+मैं बुकिंग कन्फर्म करने के लिए *₹100 एडवांस पेमेंट* करने के लिए तैयार हूँ। कृपया पेमेंट विवरण भेजें।`;
+
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappURL = `https://wa.me/${BUSINESS_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+    window.location.href = whatsappURL;
+  });
 </script>
+
+</body>
+</html>
