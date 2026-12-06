@@ -1,143 +1,46 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gorakhpur Pro Cleaners</title>
-<style>
-  body { font-family: sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; }
-  .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-  h2 { text-align: center; color: #333; }
-  .form-group { margin-bottom: 15px; }
-  label { display: block; margin-bottom: 5px; color: #666; font-weight: bold; }
-  input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-  .service-list { margin-top: 25px; }
-  .service-item { border-bottom: 1px solid #ddd; padding: 15px 0; }
-  .service-header { display: flex; align-items: center; justify-content: space-between; }
-  .service-icon { font-size: 24px; margin-right: 15px; }
-  .service-title-price { flex-grow: 1; }
-  .service-header h4 { margin: 0; color: #2c3e50; font-size: 1.2em; }
-  .price { font-weight: bold; color: #27ae60; font-size: 1.1em; display: block; }
-  .details { margin: 10px 0 10px 45px; color: #555; font-size: 0.95em; line-height: 1.4; }
-  .tank-options { margin-left: 45px; margin-bottom: 10px; }
-  .tank-option { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eee; font-size: 0.95em; }
-  .book-btn { display: inline-block; background-color: #25d366; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; font-weight: bold; text-align: center; margin-left: 45px; }
-</style>
-</head>
-<body>
-
-<div class="container">
-  <h2>Gorakhpur Pro Cleaners</h2>
-  <div class="form-group">
-    <label>पूरा नाम</label>
-    <input type="text" id="name" placeholder="आपका नाम">
-  </div>
-  <div class="form-group">
-    <label>मोबाइल नंबर</label>
-    <input type="tel" id="phone" placeholder="आपका नंबर">
-  </div>
-  <div class="form-group">
-    <label>लोकेशन</label>
-    <input type="text" id="location" placeholder="गोरखपुर क्षेत्र">
+<form id="bookingForm" onsubmit="return validateForm()">
+  <div>
+    <label for="fullName">पूरा नाम *</label>
+    <input type="text" id="fullName" name="fullName" required placeholder="पूरा नाम दर्ज करें">
   </div>
 
-  <div class="service-list">
-    <!-- Room Cleaning -->
-    <div class="service-item">
-      <div class="service-header">
-        <span class="service-icon">🛏️</span>
-        <div class="service-title-price">
-          <h4>रूम डीप क्लीनिंग</h4>
-          <span class="price">₹1499 से शुरू</span>
-        </div>
-      </div>
-      <div class="details">डस्टिंग, वैक्यूमिंग, फ्लोर मॉपिंग, सरफेस पॉलिशिंग, बेड मेकिंग, और वेब रिमूवल।</div>
-      <a href="#" class="book-btn" onclick="bookService('रूम डीप क्लीनिंग', '1499')">Book Now</a>
-    </div>
-
-    <!-- Bathroom Cleaning -->
-    <div class="service-item">
-      <div class="service-header">
-        <span class="service-icon">🛁</span>
-        <div class="service-title-price">
-          <h4>बाथरूम डीप क्लीनिंग</h4>
-          <span class="price">₹499</span>
-        </div>
-      </div>
-      <div class="details">टाइल स्क्रबिंग, कमोड सैनिटाइजेशन, मिरर और ग्लास क्लीनिंग, नल की सफाई।</div>
-      <a href="#" class="book-btn" onclick="bookService('बाथरूम डीप क्लीनिंग', '499')">Book Now</a>
-    </div>
-
-    <!-- Kitchen Cleaning -->
-    <div class="service-item">
-      <div class="service-header">
-        <span class="service-icon">🍳</span>
-        <div class="service-title-price">
-          <h4>किचन डीप क्लीनिंग</h4>
-          <span class="price">₹2199 से शुरू</span>
-        </div>
-      </div>
-      <div class="details">चिमनी डीग्रीजिंग, कैबिनेट वाइप-आउट, स्लैब और टाइल्स की गहन सफाई。</div>
-      <a href="#" class="book-btn" onclick="bookService('किचन डीप क्लीनिंग', '2199')">Book Now</a>
-    </div>
-
-    <!-- Washroom Cleaning -->
-    <div class="service-item">
-      <div class="service-header">
-        <span class="service-icon">🚽</span>
-        <div class="service-title-price">
-          <h4>वॉशरूम क्लीनिंग</h4>
-          <span class="price">₹399</span>
-        </div>
-      </div>
-      <div class="details">बेसिक कमोड, सिंक और फर्श की सफाई。</div>
-      <a href="#" class="book-btn" onclick="bookService('वॉशरूम क्लीनिंग', '399')">Book Now</a>
-    </div>
-
-    <!-- Water Tank Cleaning -->
-    <div class="service-item">
-      <div class="service-header">
-        <span class="service-icon">💧</span>
-        <div class="service-title-price">
-          <h4>वाटर टैंक डीप क्लीनिंग</h4>
-          <span class="price">क्षमता अनुसार</span>
-        </div>
-      </div>
-      <div class="details">पानी की टंकी की आंतरिक सफाई और कीटाणुशोधन (केवल टंकी, पाइप लाइन शामिल नहीं)。</div>
-      <div class="tank-options">
-        <div class="tank-option"><span>500 लीटर तक</span><strong>₹500</strong></div>
-        <div class="tank-option"><span>1000 लीटर तक</span><strong>₹700</strong></div>
-        <div class="tank-option"><span>2000 लीटर तक</span><strong>₹1000</strong></div>
-      </div>
-      <a href="#" class="book-btn" onclick="bookServiceFromOptions('वाटर टैंक डीप क्लीनिंग')">Book Now</a>
-    </div>
+  <div>
+    <label for="mobileNumber">मोबाइल नंबर *</label>
+    <input type="tel" id="mobileNumber" name="mobileNumber" required pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
   </div>
-</div>
+
+  <div>
+    <label for="location">लोकेशन *</label>
+    <input type="text" id="location" name="location" required placeholder="पता या लोकेशन दर्ज करें">
+  </div>
+
+  <button type="submit" id="submitBtn" disabled>अभी बुक करें</button>
+</form>
 
 <script>
-  function bookService(serviceName, price) {
-    sendWhatsApp("सेवा: " + serviceName + "\nकीमत: ₹" + price);
+  const form = document.getElementById('bookingForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const inputs = form.querySelectorAll('input[required]');
+
+  function checkInputs() {
+    let allFilled = true;
+    inputs.forEach(input => {
+      if (!input.value.trim() || !input.checkValidity()) {
+        allFilled = false;
+      }
+    });
+    submitBtn.disabled = !allFilled;
   }
 
-  function bookServiceFromOptions(serviceName) {
-    sendWhatsApp("सेवा: " + serviceName + " (क्षमता अनुसार विकल्प चुनें)");
-  }
+  inputs.forEach(input => {
+    input.addEventListener('input', checkInputs);
+  });
 
-  function sendWhatsApp(serviceDetails) {
-    var name = document.getElementById('name').value;
-    var phone = document.getElementById('phone').value;
-    var location = document.getElementById('location').value;
-    
-    var message = "नमस्ते, मुझे बुकिंग करनी है।" +
-                  "\n" + serviceDetails +
-                  "\nनाम: " + name +
-                  "\nफोन: " + phone +
-                  "\nलोकेशन: " + location;
-                  
-    var whatsappUrl = "https://wa.me/9236418033?text=" + encodeURIComponent(message);
-    window.open(whatsappUrl, '_blank');
+  function validateForm() {
+    checkInputs();
+    if (submitBtn.disabled) {
+      return false;
+    }
+    return true;
   }
 </script>
-
-</body>
-</html>
