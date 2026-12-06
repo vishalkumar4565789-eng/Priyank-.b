@@ -2,112 +2,179 @@
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>सर्विस बुकिंग</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
-        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        h2 { text-align: center; color: #333; }
-        label { display: block; margin-top: 15px; font-weight: bold; }
-        input[type="text"], input[type="tel"], textarea, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        button { width: 100%; background-color: #25D366; color: white; border: none; padding: 12px; margin-top: 20px; font-size: 16px; border-radius: 4px; cursor: pointer; }
-        button:hover { background-color: #128C7E; }
-        .step { display: none; }
-        .active { display: block; }
-        .service-card { border: 1px solid #ddd; padding: 10px; margin-top: 10px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .step {
+            display: none;
+        }
+        .active-step {
+            display: block;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"], input[type="tel"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .service-card {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fafafa;
+        }
+        .service-card h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        .service-card p {
+            margin: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        button {
+            width: 100%;
+            background-color: #25d366;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #20ba5a;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>सर्विस बुकिंग प्रक्रिया</h2>
-    
+    <h2>सर्विस बुकिंग</h2>
+
     <!-- Step 1: User Details -->
-    <div id="step1" class="step active">
-        <h3>अपनी जानकारी दर्ज करें</h3>
-        <label for="name">पूरा नाम:</label>
+    <div id="step1" class="step active-step">
+        <label for="name">नाम:</label>
         <input type="text" id="name" required placeholder="अपना नाम लिखें">
-        
+
         <label for="phone">मोबाइल नंबर:</label>
-        <input type="tel" id="phone" required placeholder="10 अंकों का मोबाइल नंबर">
-        
-        <label for="address">पूरा पता / लोकेशन:</label>
-        <textarea id="address" rows="3" required placeholder="अपना पता यहाँ लिखें"></textarea>
-        
-        <button type="button" onclick="goToStep2()">आगे बढ़ें</button>
+        <input type="tel" id="phone" required placeholder="अपना मोबाइल नंबर लिखें">
+
+        <label for="address">लोकेशन / एड्रेस:</label>
+        <textarea id="address" rows="3" required placeholder="अपना पूरा पता लिखें"></textarea>
+
+        <button type="button" onclick="nextStep()">आगे बढ़ें</button>
     </div>
 
     <!-- Step 2: Service Selection -->
     <div id="step2" class="step">
-        <h3>सेवा चुनें</h3>
-        
+        <p style="text-align: center; color: #666;">अपनी सेवा चुनें</p>
+
         <div class="service-card">
             <div>
-                <strong>रूम डीप क्लीनिंग</strong><br>₹1499 से शुरू
+                <h4>रूम डीप क्लीनिंग</h4>
+                <p>₹1499 से शुरू</p>
             </div>
             <input type="radio" name="service" value="रूम डीप क्लीनिंग" checked>
         </div>
 
         <div class="service-card">
             <div>
-                <strong>바 बाथरूम डीप क्लीनिंग</strong><br>₹499
+                <h4>बाथरूम डीप क्लीनिंग</h4>
+                <p>₹499</p>
             </div>
             <input type="radio" name="service" value="बाथरूम डीप क्लीनिंग">
         </div>
 
         <div class="service-card">
             <div>
-                <strong>किचन डीप क्लीनिंग</strong><br>₹2199 से शुरू
+                <h4>किचन डीप क्लीनिंग</h4>
+                <p>₹2199 से शुरू</p>
             </div>
             <input type="radio" name="service" value="किचन डीप क्लीनिंग">
         </div>
 
         <div class="service-card">
             <div>
-                <strong>वॉशरूम क्लीनिंग</strong><br>₹399
+                <h4>वॉशरूम क्लीनिंग</h4>
+                <p>₹399</p>
             </div>
             <input type="radio" name="service" value="वॉशरूम क्लीनिंग">
         </div>
 
         <div class="service-card">
             <div>
-                <strong>वाटर टैंक डीप क्लीनिंग</strong><br>क्षमता अनुसार
+                <h4>वाटर टैंक डीप क्लीनिंग</h4>
+                <p>क्षमता अनुसार</p>
             </div>
             <input type="radio" name="service" value="वाटर टैंक डीप क्लीनिंग">
         </div>
 
-        <button type="button" onclick="submitBooking()">WhatsApp पर बुक करें</button>
+        <button type="button" onclick="submitToWhatsApp()">WhatsApp पर बुक करें</button>
     </div>
 </div>
 
 <script>
-    let userData = {};
+    let customerData = {};
 
-    function goToStep2() {
+    function nextStep() {
         const name = document.getElementById('name').value;
         const phone = document.getElementById('phone').value;
         const address = document.getElementById('address').value;
 
-        if(!name || !phone || !address) {
-            alert('कृपया सभी जानकारी भरें।');
+        if (!name || !phone || !address) {
+            alert('कृपया सभी फ़ील्ड भरें।');
             return;
         }
 
-        userData.name = name;
-        userData.phone = phone;
-        userData.address = address;
+        customerData.name = name;
+        customerData.phone = phone;
+        customerData.address = address;
 
-        document.getElementById('step1').classList.remove('active');
-        document.getElementById('step2').classList.add('active');
+        document.getElementById('step1').classList.remove('active-step');
+        document.getElementById('step2').classList.add('active-step');
     }
 
-    function submitBooking() {
+    function submitToWhatsApp() {
         const selectedService = document.querySelector('input[name="service"]:checked').value;
-        
-        const message = `नमस्ते, मुझे सर्विस बुक करवानी है।\n\nनाम: ${userData.name}\nमोबाइल: ${userData.phone}\nपता: ${userData.address}\nचुनी गई सेवा: ${selectedService}`;
-        
-        const whatsappUrl = `https://wa.me/91YOUR_NUMBER_HERE?text=${encodeURIComponent(message)}`;
-        
-        window.location.href = whatsappUrl;
+        const businessNumber = "919236418033"; // यहाँ अपना WhatsApp नंबर डालें
+
+        const message = `नमस्ते, मुझे सर्विस बुक करवानी है।%0A%0A*नाम:* ${customerData.name}%0A*मोबाइल:* ${customerData.phone}%0A*पता:* ${customerData.address}%0A*चुनी गई सर्विस:* ${selectedService}`;
+
+        const whatsappURL = `https://wa.me/${businessNumber}?text=${message}`;
+        window.location.href = whatsappURL;
     }
 </script>
 
