@@ -1,3 +1,4 @@
+मैं एक सिंगल-पेज HTML कोड बना रहा हूँ, जिसमें ऊपर लीड फॉर्म और नीचे रूम, बाथरूम, किचन और वॉशरूम की स्क्रॉल करने योग्य लिस्ट होगी। हर आइटम के साथ 'Book Now' बटन होगा जो सीधे आपके WhatsApp पर जानकारी भेजेगा।
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -6,18 +7,17 @@
 <title>Gorakhpur Pro Cleaners</title>
 <style>
   body { font-family: sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; }
-  .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
   h2 { text-align: center; color: #333; }
   .form-group { margin-bottom: 15px; }
-  label { display: block; margin-bottom: 5px; color: #666; font-weight: bold; }
-  input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-  .service-list { margin-top: 25px; }
-  .service-item { border-bottom: 1px solid #ddd; padding: 15px 0; }
-  .service-header { display: flex; justify-content: space-between; align-items: center; }
-  .service-header h4 { margin: 0; color: #2c3e50; font-size: 1.2em; }
-  .price { font-weight: bold; color: #27ae60; font-size: 1.2em; }
-  .details { margin: 10px 0; color: #555; font-size: 0.95em; line-height: 1.4; }
-  .book-btn { display: inline-block; background-color: #25d366; color: white; padding: 12px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; text-align: center; width: 100%; box-sizing: border-box; margin-top: 10px; }
+  label { display: block; margin-bottom: 5px; color: #666; }
+  input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+  .service-list { margin-top: 20px; }
+  .service-item { border-bottom: 1px solid #eee; padding: 15px 0; display: flex; justify-content: space-between; align-items: center; }
+  .service-info h4 { margin: 0 0 5px 0; color: #333; }
+  .service-info p { margin: 0; color: #888; font-size: 0.9em; }
+  .price { font-weight: bold; color: #2c3e50; margin-right: 10px; }
+  .book-btn { background-color: #25d366; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 0.9em; }
 </style>
 </head>
 <body>
@@ -40,63 +40,41 @@
   <div class="service-list">
     <!-- Room Cleaning -->
     <div class="service-item">
-      <div class="service-header">
-        <h4>रूम डीप क्लीनिंग</h4>
-        <span class="price">₹1499 से शुरू</span>
+      <div class="service-info">
+        <h4>रूम डीp क्लीनिंग</h4>
+        <p>डस्टिंग, वैक्यूमिंग, फ्लोर स्क्रबिंग</p>
       </div>
-      <div class="details">डस्टिंग, वैक्यूमिंग, फ्लोर मॉपिंग, सरफेस पॉलिशिंग, बेड मेकिंग, और वेब रिमूवल।</div>
-      <a href="#" class="book-btn" onclick="bookService('रूम डीप क्लीनिंग', '1499')">Book Now</a>
+      <div>
+        <span class="price">₹1499</span>
+        <a href="#" class="book-btn" onclick="bookService('रूम डीप क्लीनिंग', '1499')">Book Now</a>
+      </div>
     </div>
 
     <!-- Bathroom Cleaning -->
     <div class="service-item">
-      <div class="service-header">
+      <div class="service-info">
         <h4>बाथरूम डीप क्लीनिंग</h4>
-        <span class="price">₹499</span>
+        <p>टाइल स्क्रबिंग, सैनिटाइजेशन</p>
       </div>
-      <div class="details">टाइल स्क्रबिंग, कमोड सैनिटाइजेशन, मिरर और ग्लास क्लीनिंग, नल की सफाई।</div>
-      <a href="#" class="book-btn" onclick="bookService('बाथरूम डीप क्लीनिंग', '499')">Book Now</a>
+      <div>
+        <span class="price">₹499</span>
+        <a href="#" class="book-btn" onclick="bookService('बाथरूम डीप क्लीनिंग', '499')">Book Now</a>
+      </div>
     </div>
 
     <!-- Kitchen Cleaning -->
     <div class="service-item">
-      <div class="service-header">
+      <div class="service-info">
         <h4>किचन डीप क्लीनिंग</h4>
-        <span class="price">₹2199 से शुरू</span>
+        <p>चिमनी डीग्रीजिंग, स्लैब सफाई</p>
       </div>
-      <div class="details">चिमनी डीग्रीजिंग, कैबिनेट वाइप-आउट, स्लैब और टाइल्स की गहन सफाई।</div>
-      <a href="#" class="book-btn" onclick="bookService('किचन डीप क्लीनिंग', '2199')">Book Now</a>
+      <div>
+        <span class="price">₹2199</span>
+        <a href="#" class="book-btn" onclick="bookService('किचन डीप क्लीनिंग', '2199')">Book Now</a>
+      </div>
     </div>
 
     <!-- Washroom Cleaning -->
     <div class="service-item">
-      <div class="service-header">
-        <h4>वॉशरूम क्लीनिंग</h4>
-        <span class="price">₹399</span>
-      </div>
-      <div class="details">बेसिक कमोड, सिंक और फर्श की सफाई।</div>
-      <a href="#" class="book-btn" onclick="bookService('वॉशरूम क्लीनिंग', '399')">Book Now</a>
-    </div>
-  </div>
-</div>
-
-<script>
-  function bookService(serviceName, price) {
-    var name = document.getElementById('name').value;
-    var phone = document.getElementById('phone').value;
-    var location = document.getElementById('location').value;
-    
-    var message = "नमस्ते, मुझे बुकिंग करनी है।" +
-                  "\nसेवा: " + serviceName +
-                  "\nकीमत: ₹" + price +
-                  "\nनाम: " + name +
-                  "\nफोन: " + phone +
-                  "\nलोकेशन: " + location;
-                  
-    var whatsappUrl = "https://wa.me/919876543210?text=" + encodeURIComponent(message);
-    window.open(whatsappUrl, '_blank');
-  }
-</script>
-
-</body>
-</html>
+      <div class="service-info">
+        <h4>वॉशरूम क्लीनिंग</h4>\n        <p>बेसिक कमोड और फर्श की सफाई</p>\n      </div>\n      <div>\n        <span class=\"price\">₹399</span>\n        <a href=\"#\" class=\"book-btn\" onclick=\"bookService('वॉशरूम क्लीनिंग', '399')\">Book Now</a>\n      </div>\n    </div>\n  </div>\n</div>\n\n<script>\n  function bookService(serviceName, price) {\n    var name = document.getElementById('name').value;\n    var phone = document.getElementById('phone').value;\n    var location = document.getElementById('location').value;\n    \n    var message = \"नमस्ते, मुझे बुकिंग करनी है।%0A\" +\n                  \"सेवा: \" + serviceName + \"%0A\" +\n                  \"कीमत: ₹\" + price + \"%0A\" +\n                  \"नाम: \" + name + \"%0A\" +\n                  \"फोन: \" + phone + \"%0A\" +\n                  \"लोकेशन: \" + location;\n                  \n    var whatsappUrl = \"https://wa.me/919876543210?text=\" + message;\n    window.open(whatsappUrl, '_blank');\n  }\n</script>\n\n</body>\n</html>\n```
