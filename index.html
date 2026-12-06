@@ -4,52 +4,111 @@
     <meta charset="UTF-8">
     <title>सर्विस बुकिंग</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
         .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
         h2 { text-align: center; color: #333; }
-        label { display: block; margin: 15px 0 5px; }
-        input, select { width: 100%; padding: 8px; box-sizing: border-box; margin-bottom: 10px; }
-        button { width: 100%; padding: 10px; background-color: #25D366; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
-        button:hover { background-color: #1ebea5; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input[type="text"], input[type="tel"], textarea, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; background-color: #25D366; color: white; border: none; padding: 12px; margin-top: 20px; font-size: 16px; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #128C7E; }
+        .step { display: none; }
+        .active { display: block; }
+        .service-card { border: 1px solid #ddd; padding: 10px; margin-top: 10px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>सर्विस बुकिंग फॉर्म</h2>
-    <form id="bookingForm">
-        <label for="name">नाम:</label>
-        <input type="text" id="name" required>
-
+    <h2>सर्विस बुकिंग प्रक्रिया</h2>
+    
+    <!-- Step 1: User Details -->
+    <div id="step1" class="step active">
+        <h3>अपनी जानकारी दर्ज करें</h3>
+        <label for="name">पूरा नाम:</label>
+        <input type="text" id="name" required placeholder="अपना नाम लिखें">
+        
         <label for="phone">मोबाइल नंबर:</label>
-        <input type="tel" id="phone" required>
+        <input type="tel" id="phone" required placeholder="10 अंकों का मोबाइल नंबर">
+        
+        <label for="address">पूरा पता / लोकेशन:</label>
+        <textarea id="address" rows="3" required placeholder="अपना पता यहाँ लिखें"></textarea>
+        
+        <button type="button" onclick="goToStep2()">आगे बढ़ें</button>
+    </div>
 
-        <label for="service">सर्विस चुनें:</label>
-        <select id="service" required>
-            <option value="रूम डीप क्लीनिंग">रूम डीप क्लीनिंग</option>
-            <option value="बाथरूम डीप क्लीनिंग">बाथरूम डीप क्लीनिंग</option>
-            <option value="किचन डीप क्लीनिंग">किचन डीप क्लीनिंग</option>
-            <option value="वॉशरूम क्लीनिंग">वॉशरूम क्लीनिंग</option>
-            <option value="वाटर टैंक डीप क्लीनिंग">वाटर टैंक डीप क्लीनिंग</option>
-        </select>
+    <!-- Step 2: Service Selection -->
+    <div id="step2" class="step">
+        <h3>सेवा चुनें</h3>
+        
+        <div class="service-card">
+            <div>
+                <strong>रूम डीप क्लीनिंग</strong><br>₹1499 से शुरू
+            </div>
+            <input type="radio" name="service" value="रूम डीप क्लीनिंग" checked>
+        </div>
 
-        <button type="submit">WhatsApp पर बुक करें</button>
-    </form>
+        <div class="service-card">
+            <div>
+                <strong>바 बाथरूम डीप क्लीनिंग</strong><br>₹499
+            </div>
+            <input type="radio" name="service" value="बाथरूम डीप क्लीनिंग">
+        </div>
+
+        <div class="service-card">
+            <div>
+                <strong>किचन डीप क्लीनिंग</strong><br>₹2199 से शुरू
+            </div>
+            <input type="radio" name="service" value="किचन डीप क्लीनिंग">
+        </div>
+
+        <div class="service-card">
+            <div>
+                <strong>वॉशरूम क्लीनिंग</strong><br>₹399
+            </div>
+            <input type="radio" name="service" value="वॉशरूम क्लीनिंग">
+        </div>
+
+        <div class="service-card">
+            <div>
+                <strong>वाटर टैंक डीप क्लीनिंग</strong><br>क्षमता अनुसार
+            </div>
+            <input type="radio" name="service" value="वाटर टैंक डीप क्लीनिंग">
+        </div>
+
+        <button type="button" onclick="submitBooking()">WhatsApp पर बुक करें</button>
+    </div>
 </div>
 
 <script>
-    document.getElementById('bookingForm').addEventListener('submit', function(e) {
-        e.preventDefault();
+    let userData = {};
+
+    function goToStep2() {
         const name = document.getElementById('name').value;
         const phone = document.getElementById('phone').value;
-        const service = document.getElementById('service').value;
+        const address = document.getElementById('address').value;
+
+        if(!name || !phone || !address) {
+            alert('कृपया सभी जानकारी भरें।');
+            return;
+        }
+
+        userData.name = name;
+        userData.phone = phone;
+        userData.address = address;
+
+        document.getElementById('step1').classList.remove('active');
+        document.getElementById('step2').classList.add('active');
+    }
+
+    function submitBooking() {
+        const selectedService = document.querySelector('input[name="service"]:checked').value;
         
-        const message = `नमस्ते, मेरा नाम ${name} है। मुझे ${service} बुक करवानी है। मेरा मोबाइल नंबर ${phone} है।`;
+        const message = `नमस्ते, मुझे सर्विस बुक करवानी है।\n\nनाम: ${userData.name}\nमोबाइल: ${userData.phone}\nपता: ${userData.address}\nचुनी गई सेवा: ${selectedService}`;
+        
         const whatsappUrl = `https://wa.me/919236418033?text=${encodeURIComponent(message)}`;
         
-        alert('अब आपको WhatsApp पर रीडायरेक्ट किया जाएगा। कृपया बुकिंग कन्फर्मेशन और ₹100 एडवांस पेमेंट के लिए आगे बात करें।');
         window.location.href = whatsappUrl;
-    });
+    }
 </script>
 
 </body>
