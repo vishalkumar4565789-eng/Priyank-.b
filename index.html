@@ -8,75 +8,40 @@
         body {
             font-family: Arial, sans-serif;
             background-color: #f7f7f7;
-            margin: 0;
             padding: 20px;
+            margin: 0;
         }
         .container {
-            max-width: 500px;
-            margin: 0 auto;
+            max-width: 600px;
+            margin: auto;
             background: #fff;
             padding: 20px;
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
-        h2 {
-            text-align: center;
-            color: #333;
-        }
-        .step {
-            display: none;
-        }
-        .active-step {
-            display: block;
-        }
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-            color: #555;
-        }
+        h2 { text-align: center; color: #333; }
+        .step { display: none; }
+        .active-step { display: block; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #555; }
         input[type="text"], input[type="tel"], textarea {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            box-sizing: border-box;
+            width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;
         }
         .service-card {
-            border: 1px solid #e0e0e0;
-            padding: 15px;
-            margin-top: 10px;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #fafafa;
+            border: 1px solid #e0e0e0; padding: 15px; margin-top: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; background: #fafafa;
         }
-        .service-card h4 {
-            margin: 0 0 5px 0;
-            color: #333;
-        }
-        .service-card p {
-            margin: 0;
-            color: #27ae60;
-            font-weight: bold;
-        }
+        .service-info { flex-grow: 1; padding-right: 15px; }
+        .service-info h4 { margin: 0 0 5px 0; color: #333; font-size: 18px; }
+        .service-info .price { margin: 5px 0; color: #27ae60; font-weight: bold; font-size: 16px; }
+        .service-info .details { margin: 5px 0 0 0; color: #666; font-size: 14px; line-height: 1.4; }
+        .radio-select { display: flex; align-items: center; }
+        .radio-select input[type="radio"] { width: 20px; height: 20px; }
         button {
-            width: 100%;
-            background-color: #25d366;
-            color: white;
-            border: none;
-            padding: 15px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 5px;
-            cursor: pointer;
-            margin-top: 20px;
+            width: 100%; background-color: #25d366; color: white; border: none; padding: 15px; font-size: 16px; font-weight: bold; border-radius: 5px; cursor: pointer; margin-top: 25px;
         }
-        button:hover {
-            background-color: #20ba5a;
-        }
+        button:hover { background-color: #20ba5a; }
+        .tank-table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 13px; color: #555; }
+        .tank-table td { padding: 4px 8px; border-bottom: 1px solid #eee; }
+        .tank-table td:last-child { text-align: right; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -100,46 +65,71 @@
 
     <!-- Step 2: Service Selection -->
     <div id="step2" class="step">
-        <p style="text-align: center; color: #666;">अपनी सेवा चुनें</p>
+        <p style="text-align: center; color: #666; font-size: 18px; margin-bottom: 20px;">अपनी सेवा चुनें</p>
 
+        <!-- Service 1 -->
         <div class="service-card">
-            <div>
-                <h4>रूम डीप क्लीनिंग</h4>
-                <p>₹1499 से शुरू</p>
+            <div class="service-info">
+                <h4>룸 डीप क्लीनिंग</h4>
+                <p class="price">₹1499 से शुरू</p>
+                <p class="details">डस्टिंग, वैक्यूमिंग, फ्लोर मोपिंग, सरफेस पॉलिशिंग, बेड मेकिंग, और वेब रिमूवल।</p>
             </div>
-            <input type="radio" name="service" value="रूम डीप क्लीनिंग" checked>
+            <div class="radio-select">
+                <input type="radio" name="service" value="룸 डीप क्लीनिंग" checked>
+            </div>
         </div>
 
+        <!-- Service 2 -->
         <div class="service-card">
-            <div>
+            <div class="service-info">
                 <h4>बाथरूम डीप क्लीनिंग</h4>
-                <p>₹499</p>
+                <p class="price">₹499</p>
+                <p class="details">टाइल स्क्रबिंग, कमोड सैनिटाइजेशन, मिरर और ग्लास क्लीनिंग, नल की सफाई।</p>
             </div>
-            <input type="radio" name="service" value="बाथरूम डीप क्लीनिंग">
+            <div class="radio-select">
+                <input type="radio" name="service" value="बाथरूम डीप क्लीनिंग">
+            </div>
         </div>
 
+        <!-- Service 3 -->
         <div class="service-card">
-            <div>
+            <div class="service-info">
                 <h4>किचन डीप क्लीनिंग</h4>
-                <p>₹2199 से शुरू</p>
+                <p class="price">₹2199 से शुरू</p>
+                <p class="details">चिमनी ग्रीसिंग, कैबिनेट वाइप-आउट, स्लोव और टाइल्स की गहन सफाई।</p>
             </div>
-            <input type="radio" name="service" value="किचन डीप क्लीनिंग">
+            <div class="radio-select">
+                <input type="radio" name="service" value="किचन डीप क्लीनिंग">
+            </div>
         </div>
 
+        <!-- Service 4 -->
         <div class="service-card">
-            <div>
+            <div class="service-info">
                 <h4>वॉशरूम क्लीनिंग</h4>
-                <p>₹399</p>
+                <p class="price">₹399</p>
+                <p class="details">बेसिक कमोड, सिंक और फर्श की सफाई।</p>
             </div>
-            <input type="radio" name="service" value="वॉशरूम क्लीनिंग">
+            <div class="radio-select">
+                <input type="radio" name="service" value="वॉशरूम क्लीनिंग">
+            </div>
         </div>
 
+        <!-- Service 5 -->
         <div class="service-card">
-            <div>
+            <div class="service-info">
                 <h4>वाटर टैंक डीप क्लीनिंग</h4>
-                <p>क्षमता अनुसार</p>
+                <p class="price">क्षमता अनुसार</p>
+                <p class="details">पानी की टंकी की आंतरिक सफाई और कीटाणुशोधन (केवल टंकी, पाइप लाइन शामिल नहीं)।</p>
+                <table class="tank-table">
+                    <tr><td>500 लीटर तक</td><td>₹500</td></tr>
+                    <tr><td>1000 लीटर तक</td><td>₹700</td></tr>
+                    <tr><td>2000 लीटर तक</td><td>₹1000</td></tr>
+                </table>
             </div>
-            <input type="radio" name="service" value="वाटर टैंक डीप क्लीनिंग">
+            <div class="radio-select">
+                <input type="radio" name="service" value="वाटर टैंक डीप क्लीनिंग">
+            </div>
         </div>
 
         <button type="button" onclick="submitToWhatsApp()">WhatsApp पर बुक करें</button>
@@ -169,7 +159,7 @@
 
     function submitToWhatsApp() {
         const selectedService = document.querySelector('input[name="service"]:checked').value;
-        const businessNumber = "919236418033"; // यहाँ अपना WhatsApp नंबर डालें
+        const businessNumber = "919236418033"; // यहाँ अपना WhatsApp नंबर ज़रूर डालें
 
         const message = `नमस्ते, मुझे सर्विस बुक करवानी है।%0A%0A*नाम:* ${customerData.name}%0A*मोबाइल:* ${customerData.phone}%0A*पता:* ${customerData.address}%0A*चुनी गई सर्विस:* ${selectedService}`;
 
