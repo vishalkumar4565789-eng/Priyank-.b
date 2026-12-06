@@ -20,28 +20,44 @@
 
 <div class="form-container">
     <h2>सर्विस बुकिंग फॉर्म</h2>
-    <form action="https://api.whatsapp.com/send" method="GET" target="_blank">
-        <input type="hidden" name="phone" value="91XXXXXXXXXX">
-        <input type="hidden" name="text" value="नमस्ते, मुझे डीप क्लीनिंग सर्विस बुक करनी है।">
-        
+    <form id="bookingForm">
         <div class="form-group">
             <label for="name">आपका नाम:</label>
-            <input type="text" id="name" name="name" required placeholder="पूरा नाम लिखें">
+            <input type="text" id="name" required placeholder="पूरा नाम लिखें">
         </div>
         
         <div class="form-group">
             <label for="phone_num">मोबाइल नंबर:</label>
-            <input type="tel" id="phone_num" name="phone_num" required placeholder="10 अंकों का मोबाइल नंबर">
+            <input type="tel" id="phone_num" required placeholder="10 अंकों का मोबाइल नंबर">
         </div>
         
         <div class="form-group">
             <label for="address">लोकेशन (पूरा पता):</label>
-            <textarea id="address" name="address" required placeholder="अपना पता यहाँ लिखें"></textarea>
+            <textarea id="address" required placeholder="अपना पता यहाँ लिखें"></textarea>
         </div>
         
-        <button type="submit">WhatsApp पर विवरण भेजें</button>
+        <button type="button" onclick="sendToWhatsApp()">WhatsApp पर विवरण भेजें</button>
     </form>
 </div>
+
+<script>
+    function sendToWhatsApp() {
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone_num').value;
+        const address = document.getElementById('address').value;
+
+        if(!name || !phone || !address) {
+            alert("कृपया सभी फ़ील्ड्स भरें।");
+            return;
+        }
+
+        const phoneNumber = "9236418033"; 
+        const message = "नमस्ते, मुझे डीप क्लीनिंग सर्विस बुक करनी है।%0A%0Aनाम: " + name + "%0Aमोबाइल नंबर: " + phone + "%0Aपता: " + address;
+        
+        const whatsappURL = "https://api.whatsapp.com/send?phone=" + phoneNumber + "&text=" + message;
+        window.open(whatsappURL, '_blank');
+    }
+</script>
 
 </body>
 </html>
